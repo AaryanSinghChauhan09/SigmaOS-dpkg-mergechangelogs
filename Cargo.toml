@@ -1,0 +1,13 @@
+[package]
+name = "sigmaos-dpkg-mergechangelogs"
+version = "0.1.0"
+edition = "2021"
+description = "dpkg-mergechangelogs-compatible 3-way Debian changelog merger"
+license = "GPL-3.0-or-later"
+
+[[bin]]
+name = "sigmaos-dpkg-mergechangelogs"
+path = "src/main.rs"
+
+[dependencies]
+regex = "1"

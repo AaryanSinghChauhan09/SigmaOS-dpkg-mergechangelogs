@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-dpkg-mergechangelogs"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "dpkg-mergechangelogs-compatible 3-way Debian changelog merger"
+upstream = []
+
+[contract]
+provides = ["dpkg-mergechangelogs", "sigmaos-dpkg-mergechangelogs"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test; 103/103 differential scenarios vs real dpkg-mergechangelogs"
+next_milestone = "Algorithm::Merge parity when a merge driver is present"
