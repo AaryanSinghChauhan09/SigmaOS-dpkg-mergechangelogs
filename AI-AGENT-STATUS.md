@@ -7,20 +7,20 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-dpkg-mergechangelogs
-- **Description:** (no description)
-- **Implementation:** Rust crate — 2 source file(s), ~1586 LOC
-- **Language:** rust · **Maturity:** unknown
+- **Description:** dpkg-mergechangelogs-compatible 3-way Debian changelog merger
+- **Implementation:** Rust crate — 2 source file(s), ~1665 LOC
+- **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** Log SigmaOS-dpkg-maintscript-helper (2026-12-09)
-- **Working tree:** 1878 uncommitted change(s)
+- **Last commit:** SigmaOS-dpkg-mergechangelogs: 3-way Debian changelog merger (2026-12-09)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
-- **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-changelog.git
+- **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-mergechangelogs.git
 - **Unpushed commits:** 0
 - **Registry:** NOT in COMPONENTS.toml
-- **Interconnect:** **MISSING** `tools-sigmaos.sh`
-- **Provides:** —
+- **Interconnect:** `tools-sigmaos.sh` present
+- **Provides:** dpkg-mergechangelogs, sigmaos-dpkg-mergechangelogs
 - **Depends on:** —
 
 ## AI agent rules for future development
