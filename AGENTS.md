@@ -20,3 +20,7 @@ cargo fmt --check
 - Fidelity target: byte-identical observable behaviour vs the reference
   `dpkg-mergechangelogs` (parse warnings, conflict markers, exit codes,
   decompression, `$!`-based die statuses, perl warning line numbers).
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dpkg-mergechangelogs-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
