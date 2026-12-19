@@ -12,5 +12,5 @@ depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "cargo test; 103/103 differential scenarios vs real dpkg-mergechangelogs"
+test_evidence = "cargo test; 103/103 differential scenarios vs real dpkg-mergechangelogs; tests/build-deb.sh PASS"
 next_milestone = "Algorithm::Merge parity when a merge driver is present"
