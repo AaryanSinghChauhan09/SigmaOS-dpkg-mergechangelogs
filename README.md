@@ -30,3 +30,15 @@ strptime trailer-date validation, perl warning formats (including
 `Algorithm::Merge` fallback emits `<<<<<<<`/`=======`/`>>>>>>>`
 conflict blocks for change data without setting exit status 1 —
 only trailer/header/tail conflicts do.
+
+## Packaging
+
+`scripts/build-deb.sh` builds the binary with cargo and packs it as
+`{pkg}_<ver>_<arch>.deb` via `dpkg-deb` for the SigmaOS Debian overlay
+(`SigmaOS-pkgs-deb`, suite `trixie-sigmaos`). The binary
+installs as `/usr/bin/{pkg}` — never the upstream archive name — so
+it cannot collide with the corresponding Debian package.
+`tests/build-deb.sh` verifies the package. Flags: `--debug`,
+`--output=DIR`, `--version=VER` (default `0.1.0-1` from `Cargo.toml`).
+
+## See Also
