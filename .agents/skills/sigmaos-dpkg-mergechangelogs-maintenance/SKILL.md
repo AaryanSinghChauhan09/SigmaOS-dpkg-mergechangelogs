@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dpkg-mergechangelogs-maintenance
-description: Maintain SigmaOS-dpkg-mergechangelogs (system): dpkg-mergechangelogs-compatible 3-way Debian changelog merger
+description: "Maintain SigmaOS-dpkg-mergechangelogs (system): dpkg-mergechangelogs-compatible 3-way Debian changelog merger"
 ---
 
 # SigmaOS-dpkg-mergechangelogs Maintenance & Parity Skill
