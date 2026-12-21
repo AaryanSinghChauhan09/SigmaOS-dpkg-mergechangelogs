@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dpkg-mergechangelogs
 - **Description:** dpkg-mergechangelogs-compatible 3-way Debian changelog merger
-- **Implementation:** Rust crate — 2 source file(s), ~1665 LOC
+- **Implementation:** Rust — 3 source file(s), ~1974 LOC + 3 shell script(s), ~139 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(contributing): replace stub with fleet-standard guide (2026-12-21)
+- **Last commit:** docs(skill): fill maintenance status fields with verified parity state (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
