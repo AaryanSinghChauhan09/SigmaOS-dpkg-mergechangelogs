@@ -19,7 +19,9 @@ cargo fmt --check
 - NO DEMO & NO STUB — real working code only.
 - Fidelity target: byte-identical observable behaviour vs the reference
   `dpkg-mergechangelogs` (parse warnings, conflict markers, exit codes,
-  decompression, `$!`-based die statuses, perl warning line numbers).
+  decompression, `$!`-based die statuses, perl warning line numbers,
+  `$0`-relative warning paths, perl `/x`-mode character-class space
+  handling in header version fields).
 
 ## Repository Skill
 

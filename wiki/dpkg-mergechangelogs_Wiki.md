@@ -12,7 +12,7 @@ SigmaOS-dpkg-mergechangelogs is a SigmaOS component. **Language:** rust · **Tie
 
 **License:** GPL-3.0-or-later · **Maturity:** Implemented
 
-**Test evidence:** cargo test; 103/103 differential scenarios vs real dpkg-mergechangelogs; tests/build-deb.sh PASS
+**Test evidence:** cargo test (17); 60/60 differential scenarios vs dpkg-mergechangelogs 1.22.6 byte-identical (stdout/stderr/rc/fs-tree; stdin, directory input, env vars, non-UTF-8 names, CRLF, xfields, trailer-only conflicts, prerelease/unreleased merges); tests/build-deb.sh PASS
 
 ## Engineering principles
 

@@ -27,10 +27,35 @@ const PROGVERSION: &str = "1.22.6";
 
 struct Ctx {
     progname: Vec<u8>,
+    /// $0 — invocation path, used by perl `warn` diagnostics.
+    prog: Vec<u8>,
     use_color: bool,
     /// perl `$!` model: ENOTTY(25) after the first report()'s tty ioctl.
     bang: i32,
     diag_emitted: bool,
+}
+
+fn perl_prog_str(prog: &[u8]) -> String {
+    String::from_utf8_lossy(prog).into_owned()
+}
+
+fn perl_warn_prog_eq(prog: &[u8], line: u32) -> Vec<u8> {
+    format!(
+        "Use of uninitialized value in string eq at {} line {}.",
+        perl_prog_str(prog),
+        line
+    )
+    .into_bytes()
+}
+
+fn perl_warn_subst(prog: &[u8], var: &str, line: u32) -> Vec<u8> {
+    format!(
+        "Use of uninitialized value ${} in substitution (s///) at {} line {}.",
+        var,
+        perl_prog_str(prog),
+        line
+    )
+    .into_bytes()
 }
 
 impl Ctx {
@@ -110,7 +135,9 @@ fn bstr(b: &[u8]) -> String {
 // ---------------------------------------------------------------------------
 
 static RE_HEADER: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?xi-u)^(\w[-+0-9a-z.]*)\ \(([^\(\) \t]+)\)((?:\s+[-+0-9a-z.]+)+)\;(.*?)\s*$")
+    // perl /x keeps literal spaces inside [] classes; regex x-mode strips
+    // them, so the version class spells the space as \x20 to stay faithful.
+    Regex::new(r"(?xi-u)^(\w[-+0-9a-z.]*)\ \(([^\(\)\x20\t]+)\)((?:\s+[-+0-9a-z.]+)+)\;(.*?)\s*$")
         .unwrap()
 });
 
@@ -1267,9 +1294,7 @@ impl<'a> Merger<'a> {
             match da {
                 Some(d) => a_unrel = d == "UNRELEASED",
                 None => {
-                    self.ctx.perl_warn(
-                        b"Use of uninitialized value in string eq at /usr/bin/dpkg-mergechangelogs line 198.",
-                    );
+                    self.ctx.perl_warn(&perl_warn_prog_eq(&self.ctx.prog, 198));
                 }
             }
             if a_unrel {
@@ -1277,9 +1302,7 @@ impl<'a> Merger<'a> {
                 match db {
                     Some(d) => b_unrel = d == "UNRELEASED",
                     None => {
-                        self.ctx.perl_warn(
-                            b"Use of uninitialized value in string eq at /usr/bin/dpkg-mergechangelogs line 199.",
-                        );
+                        self.ctx.perl_warn(&perl_warn_prog_eq(&self.ctx.prog, 199));
                     }
                 }
                 if b_unrel {
@@ -1302,13 +1325,8 @@ impl<'a> Merger<'a> {
                     }
                     None => {
                         let line = if which == "av" { 207 } else { 208 };
-                        self.ctx.perl_warn(
-                            format!(
-                                "Use of uninitialized value ${} in substitution (s///) at /usr/bin/dpkg-mergechangelogs line {}.",
-                                which, line
-                            )
-                            .as_bytes(),
-                        );
+                        self.ctx
+                            .perl_warn(&perl_warn_subst(&self.ctx.prog, which, line));
                     }
                 }
             }
@@ -1374,7 +1392,7 @@ fn usage(ctx: &Ctx) {
     out.extend_from_slice(b"Usage: ");
     out.extend_from_slice(&ctx.progname);
     out.extend_from_slice(
-        " [<option>\u{2026}] <old> <new-a> <new-b> [<out>]\n\nOptions:\n  -m, --merge-prereleases  merge pre-releases together, ignores everything\n                             after the last '~' in the version.\n      --merge-unreleased   merge UNRELEASED entries together, ignoring their\n                             version numbers.\n  -?, --help               show this help message.\n      --version            show the version.\n".as_bytes(),
+        " [<option>...] <old> <new-a> <new-b> [<out>]\n\nOptions:\n  -m, --merge-prereleases  merge pre-releases together, ignores everything\n                             after the last '~' in the version.\n      --merge-unreleased   merge UNRELEASED entries together, ignoring their\n                             version numbers.\n  -?, --help               show this help message.\n      --version            show the version.\n".as_bytes(),
     );
     let _ = std::io::stdout().write_all(&out);
 }
@@ -1514,6 +1532,7 @@ pub fn run(args: &[Vec<u8>], prog: &[u8]) -> i32 {
     };
     let mut ctx = Ctx {
         progname,
+        prog: prog.to_vec(),
         use_color,
         bang: 0,
         diag_emitted: false,

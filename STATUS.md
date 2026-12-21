@@ -57,7 +57,7 @@ GPL-3.0-or-later, SigmaOS identity, no upstream references, fail-fast, secure de
 
 - **Declared maturity:** `Implemented`
 - **Next milestone:** Algorithm::Merge parity when a merge driver is present
-- **Test evidence:** cargo test; 103/103 differential scenarios vs real dpkg-mergechangelogs; tests/build-deb.sh PASS
+- **Test evidence:** cargo test (17); 60/60 differential scenarios vs dpkg-mergechangelogs 1.22.6 byte-identical (stdout/stderr/rc/fs-tree; stdin, directory input, env vars, non-UTF-8 names, CRLF, xfields, trailer-only conflicts, prerelease/unreleased merges); tests/build-deb.sh PASS
 - Declared next milestone: Algorithm::Merge parity when a merge driver is present
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).

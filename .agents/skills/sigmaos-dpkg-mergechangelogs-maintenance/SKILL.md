@@ -27,7 +27,7 @@ Use this skill whenever modifying `SigmaOS-dpkg-mergechangelogs` code, tests, ma
 
 - **Working State:** Implemented — dpkg-mergechangelogs CLI/library present; faithful-port audit pending
 - **Maturity:** Functional; pre-parity-audit
-- **Test Evidence:** 17 cargo tests; differential parity vs installed reference not yet run (tracked in wiki REMAINING_WORK.md P1 queue)
+- **Test Evidence:** cargo test (17); 60/60 differential scenarios vs dpkg-mergechangelogs 1.22.6 byte-identical (stdout/stderr/rc/fs-tree; stdin, directory input, env vars, non-UTF-8 names, CRLF, xfields, trailer-only conflicts, prerelease/unreleased merges); tests/build-deb.sh PASS
 - **Next Milestone:** Differential-verify against the installed reference tool, then port gaps (see wiki REMAINING_WORK.md)
 - **CI Workflows:** .github/workflows/ci.yml
 - **Git State:** `main` @ db2d839 clean, pushed
