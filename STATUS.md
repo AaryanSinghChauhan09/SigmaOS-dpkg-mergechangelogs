@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  dpkg-mergechangelogs  sigmaos-dpkg-mergechangelogs
+- Provides:  `sigmaos-dpkg-mergechangelogs`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
