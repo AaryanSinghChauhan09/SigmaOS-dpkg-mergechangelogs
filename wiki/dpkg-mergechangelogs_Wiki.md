@@ -6,7 +6,7 @@ dpkg-mergechangelogs-compatible 3-way Debian changelog merger
 
 SigmaOS-dpkg-mergechangelogs is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `dpkg-mergechangelogs` `sigmaos-dpkg-mergechangelogs`
+**Provides:** `sigmaos-dpkg-mergechangelogs`
 
 **Depends on:** (none)
 
