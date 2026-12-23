@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-dpkg-mergechangelogs` code, tests, ma
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
-| **Provides** | "dpkg-mergechangelogs", "sigmaos-dpkg-mergechangelogs" |
+| **Provides** | "sigmaos-dpkg-mergechangelogs" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
