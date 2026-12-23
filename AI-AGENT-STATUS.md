@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 3 source file(s), ~1993 LOC + 3 shell script(s), ~139 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: sync wiki provides from component contract (2026-12-22)
+- **Last commit:** chore(manifest): sync contract fields, test evidence, language (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** sigmaos-dpkg-mergechangelogs
+- **Provides:** dpkg-mergechangelogs, sigmaos-dpkg-mergechangelogs
 - **Depends on:** —
 
 ## What's next
