@@ -8,7 +8,7 @@ license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
-provides = ["sigmaos-dpkg-mergechangelogs"]
+provides = ["dpkg-mergechangelogs", "sigmaos-dpkg-mergechangelogs"]
 depends_on = []
 
 [maturity]
