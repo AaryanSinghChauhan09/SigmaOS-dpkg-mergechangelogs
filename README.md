@@ -20,7 +20,7 @@ Inputs may be plain text or `.gz`/`.bz2`/`.lzma`/`.xz` compressed
 
 ## Fidelity notes
 
-Faithful port of the reference perl implementation including
+SigmaOS-native Perl implementation including
 `Dpkg::Changelog::Debian` parsing (headers, change items, trailers,
 ancient-format tails, `;; Local variables:`/`vim:` terminators),
 `Dpkg::Version` epoch/version/revision comparison, `Time::Piece`
