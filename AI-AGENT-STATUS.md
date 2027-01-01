@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dpkg-mergechangelogs
 - **Description:** dpkg-mergechangelogs-compatible 3-way Debian changelog merger
-- **Implementation:** Rust — 3 source file(s), ~1993 LOC + 3 shell script(s), ~139 LOC
+- **Implementation:** Rust — 3 source file(s), ~1993 LOC + 3 shell script(s), ~182 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
 - **Working tree:** clean
 
 ## Connection status
