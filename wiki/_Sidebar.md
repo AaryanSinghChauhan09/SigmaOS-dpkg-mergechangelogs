@@ -1,6 +1,7 @@
 ## SigmaOS-dpkg-mergechangelogs
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-dpkg-mergechangelogs — Development Plan
 - [dpkg-mergechangelogs_Wiki](dpkg-mergechangelogs_Wiki.md) — SigmaOS-dpkg-mergechangelogs Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-dpkg-mergechangelogs — Regression Matrix
 - [SIGMAOS-DPKG-MERGECHANGELOGS_Wiki](SIGMAOS-DPKG-MERGECHANGELOGS_Wiki.md) — SigmaOS-SigmaOS-dpkg-mergechangelogs Component Wiki
