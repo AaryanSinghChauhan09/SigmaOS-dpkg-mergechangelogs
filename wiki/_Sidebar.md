@@ -1,6 +1,6 @@
 ## SigmaOS-dpkg-mergechangelogs
 
-- [Home](Home.md) — SigmaOS-dpkg-mergechangelogs Wiki
+- [Home](Home.md)
 - [dpkg-mergechangelogs_Wiki](dpkg-mergechangelogs_Wiki.md) — SigmaOS-dpkg-mergechangelogs Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-dpkg-mergechangelogs — Regression Matrix
 - [SIGMAOS-DPKG-MERGECHANGELOGS_Wiki](SIGMAOS-DPKG-MERGECHANGELOGS_Wiki.md) — SigmaOS-SigmaOS-dpkg-mergechangelogs Component Wiki
